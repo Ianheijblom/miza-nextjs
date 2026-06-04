@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Miza Group — Next.js migratie-pakket
 
-## Getting Started
+Dit is een complete set planning-documenten waarmee een Claude Code agent autonoom de huidige statische HTML-site (`../`) kan migreren naar een Next.js + TypeScript + Tailwind project met headless CMS.
 
-First, run the development server:
+## Hoe gebruik je dit pakket
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. **Start een nieuw Next.js project** in een eigen folder (apart van de huidige `Miza design/` folder):
+   ```bash
+   npx create-next-app@latest miza-nextjs --typescript --tailwind --app --eslint
+   cd miza-nextjs
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Kopieer de inhoud van deze `nextjs-migration/` folder** naar de root van je nieuwe Next.js project:
+   - `CLAUDE.md` → project root
+   - `docs/*.md` → `docs/` folder in project root
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **Open het project in Claude Code:**
+   ```bash
+   cd miza-nextjs
+   claude
+   ```
+   Claude Code leest automatisch `CLAUDE.md` en daarmee de rest van de documenten.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. **Geef de agent een startopdracht:**
+   > "Lees CLAUDE.md en docs/AANPAK.md. Begin met fase 1 van de migratie. Werk per fase en vink af in docs/CHECKLIST.md zodra een onderdeel klaar is. Stel alleen vragen als iets in de docs ontbreekt."
 
-## Learn More
+## Wat zit erin
 
-To learn more about Next.js, take a look at the following resources:
+| Bestand | Waarvoor |
+|---|---|
+| `CLAUDE.md` | **Entry point** — invariants, conventies, doc-index. De agent leest dit altijd eerst. |
+| `docs/AANPAK.md` | Plan van aanpak in 6 fasen met checkpoints |
+| `docs/DESIGN.md` | Design tokens (kleur, typografie, spacing, motion) → Tailwind config |
+| `docs/STRUCTURE.md` | Folder layout en App Router routing |
+| `docs/COMPONENTS.md` | Alle componenten met props-spec en bron-CSS |
+| `docs/CONTENT.md` | Data model per pagina (CMS-agnostisch) |
+| `docs/CMS.md` | **TBD** — top-3 CMS-opties + invulblok (na dev-overleg) |
+| `docs/SEO.md` | Meta, schema.org, sitemap, robots |
+| `docs/DEPLOYMENT.md` | Vercel, env vars, DNS |
+| `docs/CHECKLIST.md` | Pagina-voor-pagina migratiestatus |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Bron-codebase
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+De huidige statische site staat in de parent folder. Alle bestanden zijn werkende referentie — de agent kan elk pad daar lezen om de exacte HTML/CSS/JS over te zetten. De belangrijkste referenties:
 
-## Deploy on Vercel
+- `index.html` — homepage met marquee, carousel, showcase, SM-feed
+- `particulier.html` — service-showcase met fotowissel
+- `project-detail.html` — voor/na slider, projectfeiten sidebar
+- `aannemer-rotterdam.html` — stadspagina template (SEO-blueprint)
+- `styles.css` — alle styling (~2700 regels, design tokens in `:root`)
+- `scripts.js` — carousel, voor/na, showcase, fade-in, count-up logica
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Aanpak voor jou en de developer
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Lees `CLAUDE.md` om scope en invariants te kennen
+2. Vul `docs/CMS.md` in zodra het CMS gekozen is (na dev-overleg)
+3. Vul placeholders in `CLAUDE.md` in: echte telefoon, e-mail, WhatsApp-nummer, social URLs, KvK
+4. Start Claude Code in het nieuwe project en laat de agent werken volgens `AANPAK.md`
+5. Doe code-review per fase voordat de volgende fase begint
+
+## Tijdsinschatting
+
+| Fase | Geschatte duur (agent-werk + jouw review) |
+|---|---|
+| 1. Setup, tokens, base styles | 1–2 uur |
+| 2. Layout & shared componenten | 4–6 uur |
+| 3. Statische pagina's hardcoded migreren | 4–6 uur |
+| 4. CMS integratie + schemas | 4–8 uur |
+| 5. Dynamische routes + content overzetten | 3–5 uur |
+| 6. SEO, performance, deploy | 2–3 uur |
+
+**Totaal: 18–30 uur agent-werk + jouw review-tijd.**

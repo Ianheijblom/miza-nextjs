@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — bron: docs/DESIGN.md (Tailwind v4 @theme variant).
+  Tokennamen 1-op-1 met DESIGN.md zodat utilities identiek zijn:
+  bg-accent-yellow, text-display-lg, animate-marquee, max-w-container, etc.
+*/
+@theme {
+  /* Monochrome basis */
+  --color-black: #0f0f0f;
+  --color-graphite: #1c1c1c;
+  --color-steel: #4a4a4a;
+  --color-mist: #8a8a8a;
+  --color-hairline: #c8c8c8;
+  --color-paper: #f2f2f2;
+  --color-paper-deep: #e8e8e8;
+  --color-snow: #ffffff;
+
+  /* Accent — Particulier (groen) */
+  --color-accent-yellow: #4a7b3f;
+  --color-accent-yellow-soft: #dce8d7;
+  --color-accent-yellow-deep: #36592d;
+  --color-accent-yellow-bright: #7fb269;
+
+  /* Accent — Zakelijk (blauw) */
+  --color-accent-graphite: #2d5470;
+  --color-accent-graphite-soft: #d3dce5;
+  --color-accent-graphite-deep: #1a3a52;
+  --color-accent-graphite-bright: #6093c2;
+
+  /* WhatsApp */
+  --color-whatsapp: #25d366;
+
+  /* Fonts */
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  /* Display sizes voor headlines */
+  --text-display-sm: 2.5rem;
+  --text-display-sm--line-height: 1.1;
+  --text-display-sm--letter-spacing: -0.02em;
+  --text-display-md: 3.5rem;
+  --text-display-md--line-height: 1.05;
+  --text-display-md--letter-spacing: -0.025em;
+  --text-display-lg: 4.5rem;
+  --text-display-lg--line-height: 1;
+  --text-display-lg--letter-spacing: -0.03em;
+
+  /* Letter-spacing */
+  --tracking-tightest: -0.03em;
+  --tracking-tighter: -0.025em;
+  --tracking-tight: -0.02em;
+  --tracking-eyebrow: 0.18em;
+
+  /* Border colors (gebruik als border-line, border-line-strong, ...) */
+  --color-line: rgba(15, 15, 15, 0.08);
+  --color-line-strong: rgba(15, 15, 15, 0.16);
+  --color-line-on-dark: rgba(255, 255, 255, 0.12);
+
+  /* Max widths — max-w-container (1280px), max-w-narrow (880px) */
+  --container-container: 1280px;
+  --container-narrow: 880px;
+
+  /* Animations */
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+  --animate-sm-pulse: sm-pulse 2s ease-in-out infinite;
+
+  /* Box shadows */
+  --shadow-cta: 0 4px 14px rgba(127, 178, 105, 0.25);
+  --shadow-cta-hover: 0 6px 18px rgba(74, 123, 63, 0.35);
+  --shadow-whatsapp: 0 8px 24px rgba(37, 211, 102, 0.4);
+  --shadow-whatsapp-hover: 0 12px 32px rgba(37, 211, 102, 0.5);
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    70% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+  }
+  @keyframes sm-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-black antialiased;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee,
+    .animate-pulse-ring,
+    .animate-sm-pulse {
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Hero achtergrond-lagen — bron: styles.css .hero-bg / .hero-grid / .hero-accent-line */
+  .hero-bg {
+    background:
+      radial-gradient(
+        ellipse 80% 60% at 70% 20%,
+        rgba(74, 123, 63, 0.08) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 80% at 20% 80%,
+        rgba(45, 84, 112, 0.06) 0%,
+        transparent 55%
+      ),
+      linear-gradient(180deg, #0f0f0f 0%, #1c1c1c 100%);
+  }
+  .hero-bg-particulier {
+    background:
+      radial-gradient(
+        ellipse 80% 60% at 70% 20%,
+        rgba(127, 178, 105, 0.12) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 80% at 20% 80%,
+        rgba(127, 178, 105, 0.05) 0%,
+        transparent 55%
+      ),
+      linear-gradient(180deg, #0f0f0f 0%, #1c1c1c 100%);
+  }
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(
+      ellipse 70% 70% at center,
+      black 30%,
+      transparent 80%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 70% 70% at center,
+      black 30%,
+      transparent 80%
+    );
+  }
+  .hero-accent-line {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(127, 178, 105, 0.7) 30%,
+      rgba(127, 178, 105, 0.7) 70%,
+      transparent 100%
+    );
+  }
+  .hero-accent-line-zakelijk {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(96, 147, 194, 0.7) 30%,
+      rgba(96, 147, 194, 0.7) 70%,
+      transparent 100%
+    );
+  }
+
+  /* Fade-up animation utility — applied via IntersectionObserver in client component */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
